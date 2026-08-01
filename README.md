@@ -1,111 +1,111 @@
-# Scooby-Doo Face Detection and Recognition System
+<div align="center">
+  <h1>Scooby-Doo Character Detection & Recognition</h1>
+  <p><strong>A robust computer vision system for identifying Scooby-Doo characters in images.</strong></p>
 
-## Descriere
+  <!-- Badges -->
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.8+-blue.svg" alt="Python Version"></a>
+  <a href="https://opencv.org/"><img src="https://img.shields.io/badge/OpenCV-4.5+-green.svg" alt="OpenCV"></a>
+  <a href="https://scikit-learn.org/"><img src="https://img.shields.io/badge/scikit--learn-0.24+-orange.svg" alt="Scikit-Learn"></a>
+  <a href="https://github.com/ultralytics/ultralytics"><img src="https://img.shields.io/badge/YOLO-Ultralytics-yellow.svg" alt="YOLO"></a>
+</div>
 
-Acest proiect implementează un sistem de detectare și recunoaștere facială pentru personajele din serialul Scooby-Doo, folosind o abordare clasică de Computer Vision:
+## 📌 Overview
 
-- **Task 1**: Detectarea tuturor fețelor din imagini
-- **Task 2**: Recunoașterea celor 4 personaje principale: Fred, Daphne, Shaggy, Velma
+This project implements a complete Computer Vision pipeline designed to detect and recognize characters from the animated series *Scooby-Doo*. It addresses two main tasks:
 
-## Pipeline-ul Implementat
+1. **Face Detection (Task 1):** Accurately detect all faces present in the given images.
+2. **Character Recognition (Task 2):** Classify the detected faces into one of the four main characters: **Fred, Daphne, Shaggy, and Velma**.
 
-1. **Sliding Window** - Parcurgerea imaginii cu ferestre de dimensiuni diferite
-2. **HOG Feature Extraction** - Extragerea trăsăturilor Histogram of Oriented Gradients
-3. **SVM Classifier** - Clasificator Linear SVM pentru detectare și recunoaștere
-4. **Non-Maximum Suppression** - Eliminarea detecțiilor suprapuse
+## ✨ Features
 
-## Cerințe
+- **Multi-Scale Detection:** Utilizes a sliding window approach with image pyramids to detect faces of varying sizes.
+- **Robust Feature Extraction:** Leverages Histogram of Oriented Gradients (HOG) to capture shape and texture information.
+- **SVM Classification:** Employs Support Vector Machines (SVM) for reliable binary and multi-class classification.
+- **Non-Maximum Suppression (NMS):** Effectively reduces overlapping bounding boxes to keep only the most confident detections.
+- **YOLOv8 Integration:** Includes an advanced YOLO-based solution for state-of-the-art detection accuracy (Bonus Implementation).
+- **Comprehensive Evaluation Tools:** Built-in scripts to visualize detections, debug bounding boxes, and evaluate model performance.
 
-```
-numpy>=1.19.0
-opencv-python>=4.5.0
-scikit-image>=0.18.0
-scikit-learn>=0.24.0
-tqdm>=4.60.0
-matplotlib>=3.3.0
-Pillow>=8.0.0
-```
+## 🛠️ Tech Stack
 
-## Instalare
+- **Core Language:** Python 3.8+
+- **Computer Vision:** OpenCV, scikit-image
+- **Machine Learning:** scikit-learn, Ultralytics (YOLO)
+- **Data Manipulation & Visualization:** NumPy, Matplotlib, Pillow
 
-```bash
-pip install -r requirements.txt
-```
+## 🏗️ Architecture
 
-## Utilizare
+The classic detection pipeline operates through the following stages:
 
-### Rularea completă (antrenare + inferență)
+1. **Sliding Window + Image Pyramid:** The input image is scaled down successively. At each scale, a fixed-size window slides across the image to extract patches.
+2. **HOG Feature Extraction:** For every patch, HOG features are computed to generate a robust descriptor.
+3. **SVM Classifier:** The extracted features are passed through a trained Linear SVM. First, a face/non-face classifier identifies potential faces. Then, a character-specific classifier identifies the character.
+4. **Non-Maximum Suppression:** Redundant, overlapping detections for the same face are merged or suppressed based on Intersection over Union (IoU) and confidence scores.
 
+## 🚀 Setup & Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/your-username/CavaTema2.git
+   cd CavaTema2
+   ```
+
+2. **Install the dependencies:**
+   It is recommended to use a virtual environment.
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## 🎮 Usage
+
+### Full Pipeline Execution
+To run the complete pipeline (training + inference):
 ```bash
 python RunProject.py
 ```
 
-### Rularea pe un folder specific de imagini
-
+### Custom Input/Output Directories
+Specify custom directories for testing:
 ```bash
 python RunProject.py --input path/to/images --output path/to/output
 ```
 
-### Moduri de rulare disponibile
-
+### Visualizing Detections
+To see the model in action on a single image:
 ```bash
-# Doar antrenare
-python src/run_project.py --mode train
-
-# Rulare pe setul de validare
-python src/run_project.py --mode validate
-
-# Rulare pe setul de test
-python src/run_project.py --mode test --input testare
-
-# Vizualizare detecții pe o imagine
-python src/run_project.py --visualize path/to/image.jpg
+python visualize_detections.py --image path/to/image.jpg
 ```
+*(Alternatively, use `src/run_project.py --visualize path/to/image.jpg` depending on your setup).*
 
-## Structura Proiectului
+## 📂 Project Structure
 
 ```
-├── src/
-│   ├── config.py           # Configurări și parametri
-│   ├── data_loader.py      # Încărcarea și pregătirea datelor
-│   ├── feature_extraction.py # Extragerea trăsăturilor HOG
-│   ├── classifier.py       # Clasificatoarele SVM
-│   ├── sliding_window.py   # Detecție multi-scală
-│   ├── nms.py              # Non-Maximum Suppression
-│   └── run_project.py      # Pipeline-ul principal
-├── models/                 # Modele antrenate (generate automat)
-├── RunProject.py           # Script principal de rulare
-├── requirements.txt        # Dependențe Python
-└── README.txt              # Acest fișier
+CavaTema2/
+│
+├── src/                      # Source code for the core pipeline
+│   ├── config.py             # Hyperparameters (Window size, HOG params, SVM C)
+│   ├── data_loader.py        # Dataset parsing and pre-processing
+│   ├── feature_extraction.py # HOG descriptors implementation
+│   ├── classifier.py         # SVM training and prediction logic
+│   ├── sliding_window.py     # Multi-scale patch extraction
+│   ├── nms.py                # Non-Maximum Suppression algorithm
+│   └── run_project.py        # Main pipeline orchestrator
+│
+├── yolo/                     # YOLO-based bonus implementation
+├── *.pkl                     # Pre-trained SVM models (e.g., face_detector.pkl)
+├── RunProject.py             # Entry point script
+├── requirements.txt          # Python dependencies
+└── ...                       # Various debugging and validation scripts
 ```
 
-## Output
+## ⚙️ Configuration
 
-Rezultatele sunt salvate în format `.npy` compatibil cu scriptul de evaluare:
+You can easily tweak the system's performance by modifying parameters in `src/config.py`:
+- `WINDOW_SIZE`: The base patch size for sliding windows (default: 64x64)
+- `HOG_ORIENTATIONS`, `HOG_PIXELS_PER_CELL`: Feature extraction granularity
+- `SCALE_FACTOR`: Step size for the image pyramid (default: 1.2)
+- `NMS_THRESHOLD`: Strictness of duplicate removal (default: 0.3)
+- `SVM_C`: Regularization parameter for the classifiers
 
-### Task 1 (Detectarea fețelor)
-- `detections_all_faces.npy` - Coordonatele bounding box-urilor [xmin, ymin, xmax, ymax]
-- `scores_all_faces.npy` - Scorurile de încredere pentru fiecare detecție
-- `file_names_all_faces.npy` - Numele fișierelor imagine
+## 🎓 Academic Context
 
-### Task 2 (Recunoaștere personaje)
-Pentru fiecare personaj (fred, daphne, shaggy, velma):
-- `detections_{character}.npy`
-- `scores_{character}.npy`
-- `file_names_{character}.npy`
-
-## Parametri Configurabili
-
-În fișierul `src/config.py` se pot modifica:
-
-- `WINDOW_SIZE` - Dimensiunea ferestrei pentru patch-uri (default: 64x64)
-- `HOG_ORIENTATIONS` - Numărul de orientări pentru HOG (default: 9)
-- `HOG_PIXELS_PER_CELL` - Pixeli per celulă HOG (default: 8x8)
-- `SCALE_FACTOR` - Factorul de scalare pentru piramida de imagini (default: 1.2)
-- `STEP_SIZE` - Pasul pentru sliding window (default: 8)
-- `NMS_THRESHOLD` - Pragul IoU pentru NMS (default: 0.3)
-- `SVM_C` - Parametrul de regularizare pentru SVM (default: 1.0)
-
-## Autor
-
-Student - Proiect CAVA 2025
+This project was developed for the **Computer Vision (CAVA)** course (2025). It demonstrates the practical application of both classical machine learning techniques and modern deep learning architectures in solving real-world computer vision tasks.
