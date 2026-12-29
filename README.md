@@ -45,8 +45,8 @@ The classic detection pipeline operates through the following stages:
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/CavaTema2.git
-   cd CavaTema2
+   git clone https://github.com/alexandru-coman/cartoon-character-recognition.git
+   cd cartoon-character-recognition
    ```
 
 2. **Install the dependencies:**
@@ -72,14 +72,13 @@ python RunProject.py --input path/to/images --output path/to/output
 ### Visualizing Detections
 To see the model in action on a single image:
 ```bash
-python visualize_detections.py --image path/to/image.jpg
+python src/run_project.py --visualize path/to/image.jpg
 ```
-*(Alternatively, use `src/run_project.py --visualize path/to/image.jpg` depending on your setup).*
 
 ## 📂 Project Structure
 
 ```
-CavaTema2/
+cartoon-character-recognition/
 │
 ├── src/                      # Source code for the core pipeline
 │   ├── config.py             # Hyperparameters (Window size, HOG params, SVM C)
@@ -91,7 +90,7 @@ CavaTema2/
 │   └── run_project.py        # Main pipeline orchestrator
 │
 ├── yolo/                     # YOLO-based bonus implementation
-├── *.pkl                     # Pre-trained SVM models (e.g., face_detector.pkl)
+├── temp_models/              # Pre-trained SVM models (.pkl)
 ├── RunProject.py             # Entry point script
 ├── requirements.txt          # Python dependencies
 └── ...                       # Various debugging and validation scripts
@@ -102,10 +101,15 @@ CavaTema2/
 You can easily tweak the system's performance by modifying parameters in `src/config.py`:
 - `WINDOW_SIZE`: The base patch size for sliding windows (default: 64x64)
 - `HOG_ORIENTATIONS`, `HOG_PIXELS_PER_CELL`: Feature extraction granularity
-- `SCALE_FACTOR`: Step size for the image pyramid (default: 1.2)
-- `NMS_THRESHOLD`: Strictness of duplicate removal (default: 0.3)
+- `SCALE_FACTOR`: Step size for the image pyramid (default: 1.05)
+- `NMS_THRESHOLD`: Strictness of duplicate removal (default: 0.2)
 - `SVM_C`: Regularization parameter for the classifiers
 
 ## 🎓 Academic Context
 
 This project was developed for the **Computer Vision (CAVA)** course (2025). It demonstrates the practical application of both classical machine learning techniques and modern deep learning architectures in solving real-world computer vision tasks.
+
+
+## 📄 License
+
+[MIT](./LICENSE)
